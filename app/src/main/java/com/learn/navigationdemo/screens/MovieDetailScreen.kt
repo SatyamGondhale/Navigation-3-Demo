@@ -9,6 +9,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,6 +30,10 @@ fun MovieDetailScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Used rememberSaveable - just to preserve value and restore after configuration changes
+        var isFavorite by rememberSaveable {
+            mutableStateOf(false)
+        }
 
         Text(
             text = "Movie Detail",
@@ -35,6 +43,25 @@ fun MovieDetailScreen(
         Text(
             text = "Movie Id = $movieId & Movie Name = $movieName"
         )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            if (isFavorite)
+                "Favorite"
+            else
+                "Not Favorite"
+        )
+
+        Button(
+            onClick = {
+                isFavorite = !isFavorite
+            }
+        ) {
+            Text("Toggle Favorite")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onBack
