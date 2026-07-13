@@ -13,12 +13,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.metadata
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.learn.navigationdemo.navigation.HomeScreen
+import com.learn.navigationdemo.navigation.IsPremiumMovieKey
 import com.learn.navigationdemo.navigation.MovieDetail
 import com.learn.navigationdemo.navigation.MovieList
+import com.learn.navigationdemo.navigation.OpenedFromKey
 import com.learn.navigationdemo.navigation.Profile
 import com.learn.navigationdemo.navigation.Reviews
 import com.learn.navigationdemo.screens.HomeScreen
@@ -63,17 +66,24 @@ class MainActivity : ComponentActivity() {
                     entryProvider = entryProvider {
                         entry<HomeScreen> {
                             HomeScreen(
-                                onNavigateToProfile = {
-                                    backStack.add(Profile)
+                                onOpenPremiumMovie = {
+
                                 },
-                                onNavigateToMovieList = {
-                                    backStack.add(MovieList)
+                                onOpenNormalMovie = {
+
                                 })
                         }
                         entry<Profile> {
                             ProfileScreen(onBack = { backStack.removeLastOrNull() })
                         }
-                        entry<MovieDetail> { key ->
+                        entry<MovieDetail>(
+                            metadata = {
+                                metadata {
+                                    put(IsPremiumMovieKey, true)
+                                    put(OpenedFromKey, "Home")
+                                }
+                            }
+                        ) { key ->
                             MovieDetailScreen(
                                 movieId = key.movieId,
                                 movieName = key.movieName,
