@@ -10,6 +10,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.learn.navigationdemo.navigation.scenes.MyMasterDetailSceneStrategy
 import com.learn.navigationdemo.navigation.scenes.MySinglePaneSceneStrategy
+import com.learn.navigationdemo.navigation.scenes.PaddingSceneDecoratorStrategy
 import com.learn.navigationdemo.screens.HomeScreen
 import com.learn.navigationdemo.screens.MovieDetailScreen
 import com.learn.navigationdemo.screens.MovieListScreen
@@ -20,14 +21,15 @@ import com.learn.navigationdemo.screens.ReviewScreen
 fun AppNavigation() {
 
     // Use this for Single Pane
-   /* val myStrategy = remember {
-        MySinglePaneSceneStrategy<NavKey>()
-    }*/
+    /* val myStrategy = remember {
+         MySinglePaneSceneStrategy<NavKey>()
+     }*/
 
     // use this for Master Detail type
     val myStrategy = remember {
         MyMasterDetailSceneStrategy<NavKey>()
     }
+
 
     // Heart of Navigation3, creates BackStack
     val backStack = rememberNavBackStack(HomeScreen)
@@ -38,6 +40,7 @@ fun AppNavigation() {
         Whenever the list changes, NavDisplay automaticaly updates UI */
         backStack = backStack,
         sceneStrategies = listOf(myStrategy),
+        sceneDecoratorStrategies = listOf(remember { PaddingSceneDecoratorStrategy() }),
         onBack = {
             backStack.removeLastOrNull()
         },
