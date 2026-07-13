@@ -11,6 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.learn.navigationdemo.navigation.HomeScreen
+import com.learn.navigationdemo.navigation.Profile
+import com.learn.navigationdemo.screens.HomeScreen
+import com.learn.navigationdemo.screens.ProfileScreen
 import com.learn.navigationdemo.ui.theme.Navigation3DemoTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,12 +26,29 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Navigation3DemoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                // Heart of Navigation3, creates BackStack
+                val backStack = rememberNavBackStack(HomeScreen)
+                // Similar like NavHost from Navigation Component - renders current state of UI
+                NavDisplay(
+                    /* We have given the backstack list to the NavDisplay.
+                    Whenever the list changes, NavDisplay automaticaly updates UI */
+                    backStack = backStack,
+                    onBack = {
+                        backStack.removeLastOrNull()
+                    },
+                    /* entryProvider helps what should be displayed on the screen.
+                    Means, when HomeScreen is on top display HomeScreen.
+                    * */
+                    entryProvider = entryProvider {
+                        entry<HomeScreen> {
+                            HomeScreen(onNavigateToProfile = {
+                                backStack.add(Profile)
+                            })
+                        }
+                        entry<Profile> {
+                            ProfileScreen(onBack = { backStack.removeLastOrNull() })
+                        }
+                    })
             }
         }
     }
