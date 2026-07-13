@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,6 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.learn.navigationdemo.viewmodel.MovieViewModel
 
 @Composable
 fun MovieDetailScreen(
@@ -30,9 +33,14 @@ fun MovieDetailScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val movieViewModel: MovieViewModel = viewModel()
         // Used rememberSaveable - just to preserve value and restore after configuration changes
         var isFavorite by rememberSaveable {
             mutableStateOf(false)
+        }
+
+        var notes by rememberSaveable {
+            mutableStateOf("")
         }
 
         Text(
@@ -62,6 +70,16 @@ fun MovieDetailScreen(
         }
 
         Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedTextField(
+            value = notes,
+            onValueChange = {
+                notes = it
+            },
+            label = {
+                Text("Notes")
+            }
+        )
 
         Button(
             onClick = onBack
