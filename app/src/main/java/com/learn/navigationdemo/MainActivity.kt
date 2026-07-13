@@ -4,6 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -13,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.metadata
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
@@ -43,6 +50,39 @@ class MainActivity : ComponentActivity() {
                     /* We have given the backstack list to the NavDisplay.
                     Whenever the list changes, NavDisplay automaticaly updates UI */
                     backStack = backStack,
+                    // Global Animations
+                    transitionSpec = {
+                        slideInHorizontally(
+                            initialOffsetX = { it },
+                            animationSpec = tween(400)
+                        ) togetherWith
+                                slideOutHorizontally(
+                                    targetOffsetX = { -it },
+                                    animationSpec = tween(400)
+                                )
+                    },
+                    popTransitionSpec = {
+                        slideInHorizontally(
+                            initialOffsetX = { -it },
+                            animationSpec = tween(400)
+                        ) togetherWith
+                                slideOutHorizontally(
+                                    targetOffsetX = { it },
+                                    animationSpec = tween(400)
+                                )
+
+                    },
+                    predictivePopTransitionSpec = {
+                        slideInHorizontally(
+                            initialOffsetX = { -it },
+                            animationSpec = tween(400)
+                        ) togetherWith
+                                slideOutHorizontally(
+                                    targetOffsetX = { it },
+                                    animationSpec = tween(400)
+                                )
+
+                    },
                     onBack = {
                         backStack.removeLastOrNull()
                     },
@@ -87,7 +127,15 @@ class MainActivity : ComponentActivity() {
                                 )
                             }, onBack = { backStack.removeLastOrNull() })
                         }
-                        entry<Reviews> { key ->
+                        entry<Reviews>(
+                            // Override animation for Reviews
+                            metadata = metadata {
+                                put(NavDisplay.TransitionKey) {
+                                    slideInVertically() togetherWith
+                                            ExitTransition.KeepUntilTransitionsFinished
+                                }
+                            }
+                        ) { key ->
                             ReviewScreen(
                                 movieId = key.movieId,
                                 review = "Superhit Movie !!!",
