@@ -16,3 +16,11 @@ data object Profile : NavKey
 
 @Serializable
 data class MovieDetail(val movieId: Int, val movieName: String) : NavKey
+
+@Serializable
+data object MovieList : NavKey
+
+@Serializable
+data class Reviews(
+    val movieId: Int, val movieName: String
+) : NavKey

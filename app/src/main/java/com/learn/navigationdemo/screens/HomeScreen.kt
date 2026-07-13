@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HomeScreen(
     onNavigateToProfile: () -> Unit,
-    onNavigateToMovie: () -> Unit
+    onNavigateToMovieList: () -> Unit
 ) {
 
     Column(
@@ -41,9 +41,9 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = onNavigateToMovie
+            onClick = onNavigateToMovieList
         ) {
-            Text("Movie Detail")
+            Text("Movies")
         }
 
     }

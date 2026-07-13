@@ -16,10 +16,14 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.learn.navigationdemo.navigation.HomeScreen
 import com.learn.navigationdemo.navigation.MovieDetail
+import com.learn.navigationdemo.navigation.MovieList
 import com.learn.navigationdemo.navigation.Profile
+import com.learn.navigationdemo.navigation.Reviews
 import com.learn.navigationdemo.screens.HomeScreen
 import com.learn.navigationdemo.screens.MovieDetailScreen
+import com.learn.navigationdemo.screens.MovieListScreen
 import com.learn.navigationdemo.screens.ProfileScreen
+import com.learn.navigationdemo.screens.ReviewScreen
 import com.learn.navigationdemo.ui.theme.Navigation3DemoTheme
 
 class MainActivity : ComponentActivity() {
@@ -47,15 +51,32 @@ class MainActivity : ComponentActivity() {
                                 onNavigateToProfile = {
                                     backStack.add(Profile)
                                 },
-                                onNavigateToMovie = {
-                                    backStack.add(MovieDetail(movieId = 101, movieName = "Mission Impossible"))
+                                onNavigateToMovieList = {
+                                    backStack.add(MovieList)
                                 })
                         }
                         entry<Profile> {
                             ProfileScreen(onBack = { backStack.removeLastOrNull() })
                         }
                         entry<MovieDetail> { key ->
-                            MovieDetailScreen(movieId = key.movieId, movieName = key.movieName, onBack = { backStack.removeLastOrNull() })
+                            MovieDetailScreen(
+                                movieId = key.movieId,
+                                movieName = key.movieName,
+                                onBack = { backStack.removeLastOrNull() },
+                                onReviews = { backStack.add(Reviews(key.movieId, key.movieName)) })
+                        }
+                        entry<MovieList> {
+                            MovieListScreen(onMovieClick = { movieId, movieName ->
+                                backStack.add(
+                                    MovieDetail(movieId, movieName)
+                                )
+                            }, onBack = { backStack.removeLastOrNull() })
+                        }
+                        entry<Reviews> { key ->
+                            ReviewScreen(
+                                movieId = key.movieId,
+                                review = "Superhit Movie !!!",
+                                onBack = { backStack.removeLastOrNull() })
                         }
                     })
             }
