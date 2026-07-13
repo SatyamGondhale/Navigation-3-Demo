@@ -1,4 +1,4 @@
-package com.learn.navigationdemo.screens
+package com.learn.navigationdemo.feature_home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,37 +14,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun MovieListScreen(
-    onMovieClick: (Int, String) -> Unit,
-    onBack: () -> Unit
+fun HomeScreen(
+    onNavigateToProfile: () -> Unit,
+    onNavigateToMovieList: () -> Unit
 ) {
+
     Column(
         modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text(
-            "Movie List",
+            text = "Home Screen",
             style = MaterialTheme.typography.headlineMedium
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = {
-                onMovieClick(101, "Batman")
-            }
+            onClick = onNavigateToProfile
         ) {
-            Text("Open Batman")
+            Text("Profile")
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = onBack
+            onClick = onNavigateToMovieList
         ) {
-            Text("Back")
+            Text("Movies")
         }
+
     }
+
 }

@@ -1,4 +1,4 @@
-package com.learn.navigationdemo.screens
+package com.learn.navigationdemo.feature_profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

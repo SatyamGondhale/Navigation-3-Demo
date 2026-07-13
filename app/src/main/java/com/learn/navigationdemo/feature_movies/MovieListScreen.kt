@@ -1,4 +1,4 @@
-package com.learn.navigationdemo.screens
+package com.learn.navigationdemo.feature_movies
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,27 +14,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ReviewScreen(
-    movieId: Int,
-    review: String,
+fun MovieListScreen(
+    onMovieClick: (Int, String) -> Unit,
     onBack: () -> Unit
 ) {
-
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
-            text = "Reviews",
+            "Movie List",
             style = MaterialTheme.typography.headlineMedium
         )
 
-        Text(
-            text = "Reviews for movie $movieId is $review"
-        )
+        Spacer(modifier = Modifier.height(20.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                onMovieClick(101, "Batman")
+            }
+        ) {
+            Text("Open Batman")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onBack
