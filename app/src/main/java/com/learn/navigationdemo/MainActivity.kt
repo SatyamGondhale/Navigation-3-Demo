@@ -15,8 +15,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.learn.navigationdemo.navigation.HomeScreen
+import com.learn.navigationdemo.navigation.MovieDetail
 import com.learn.navigationdemo.navigation.Profile
 import com.learn.navigationdemo.screens.HomeScreen
+import com.learn.navigationdemo.screens.MovieDetailScreen
 import com.learn.navigationdemo.screens.ProfileScreen
 import com.learn.navigationdemo.ui.theme.Navigation3DemoTheme
 
@@ -41,12 +43,19 @@ class MainActivity : ComponentActivity() {
                     * */
                     entryProvider = entryProvider {
                         entry<HomeScreen> {
-                            HomeScreen(onNavigateToProfile = {
-                                backStack.add(Profile)
-                            })
+                            HomeScreen(
+                                onNavigateToProfile = {
+                                    backStack.add(Profile)
+                                },
+                                onNavigateToMovie = {
+                                    backStack.add(MovieDetail(movieId = 101, movieName = "Mission Impossible"))
+                                })
                         }
                         entry<Profile> {
                             ProfileScreen(onBack = { backStack.removeLastOrNull() })
+                        }
+                        entry<MovieDetail> { key ->
+                            MovieDetailScreen(movieId = key.movieId, movieName = key.movieName, onBack = { backStack.removeLastOrNull() })
                         }
                     })
             }
